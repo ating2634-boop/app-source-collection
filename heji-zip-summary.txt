@@ -1,0 +1,10 @@
+archive: /opt/baidu-downloads/合集.zip
+archive_bytes: 19547987711
+entries: 145545
+files: 121112
+dirs: 24433
+uncompressed_bytes: 30607113176
+compressed_bytes_sum: 19499267035
+
+TOP-LEVEL:
+  合集	files=121112	uncompressed=30607113176
