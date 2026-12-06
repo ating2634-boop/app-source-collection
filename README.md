@@ -11,12 +11,14 @@
 | `合集.zip` | 19,547,987,711 | 主归档。Release 中以 10 个分卷提供 |
 | `yuankong.7z` | 1,151,572,011 | 第二份归档，未切分 |
 
+GitHub Release 附件名不支持中文，因此分卷在 Release 里的文件名是 `heji.zip.part00` … `heji.zip.part09`（内容与本地 `合集.zip.partNN` 完全相同）。合并后请存为 `合集.zip`。
+
 分卷大小：
 
-| 分卷 | 大小（字节） |
+| 分卷（Release 文件名） | 大小（字节） |
 | --- | ---: |
-| `合集.zip.part00` … `合集.zip.part08` | 各 1,992,294,400 |
-| `合集.zip.part09` | 1,617,338,111 |
+| `heji.zip.part00` … `heji.zip.part08` | 各 1,992,294,400 |
+| `heji.zip.part09` | 1,617,338,111 |
 | 10 个分卷合计 | 19,547,987,711（与原文件一致） |
 
 完整校验和见 [SHA256SUMS](./SHA256SUMS)。
@@ -55,7 +57,7 @@
 
 ## 合并与校验
 
-先从本仓库对应 Release 下载全部分卷和 `yuankong.7z`，与 `SHA256SUMS` 放在同一目录。
+先从本仓库对应 Release 下载全部 `heji.zip.part*` 和 `yuankong.7z`，与 `SHA256SUMS` 放在同一目录。
 
 ### macOS / Linux
 
@@ -63,10 +65,10 @@
 # 可选：先校验分卷
 sha256sum -c SHA256SUMS --ignore-missing
 
-cat 合集.zip.part* > 合集.zip
+cat heji.zip.part* > 合集.zip
 # 等价于按序号显式拼接：
-# cat 合集.zip.part00 合集.zip.part01 合集.zip.part02 合集.zip.part03 合集.zip.part04 \
-#     合集.zip.part05 合集.zip.part06 合集.zip.part07 合集.zip.part08 合集.zip.part09 > 合集.zip
+# cat heji.zip.part00 heji.zip.part01 heji.zip.part02 heji.zip.part03 heji.zip.part04 \
+#     heji.zip.part05 heji.zip.part06 heji.zip.part07 heji.zip.part08 heji.zip.part09 > 合集.zip
 
 sha256sum 合集.zip
 # 应为 02a51ce5d4e9a6183c5abbd495ac898e0d265b21d412153b36808ee14f37401f
@@ -84,7 +86,7 @@ shasum -a 256 合集.zip yuankong.7z
 ### Windows（命令提示符）
 
 ```bat
-copy /b 合集.zip.part00+合集.zip.part01+合集.zip.part02+合集.zip.part03+合集.zip.part04+合集.zip.part05+合集.zip.part06+合集.zip.part07+合集.zip.part08+合集.zip.part09 合集.zip
+copy /b heji.zip.part00+heji.zip.part01+heji.zip.part02+heji.zip.part03+heji.zip.part04+heji.zip.part05+heji.zip.part06+heji.zip.part07+heji.zip.part08+heji.zip.part09 合集.zip
 
 certutil -hashfile 合集.zip SHA256
 certutil -hashfile yuankong.7z SHA256
